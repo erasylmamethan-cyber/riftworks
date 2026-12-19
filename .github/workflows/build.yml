@@ -9,6 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # нужно, чтобы шаг ниже мог закоммитить собранный мод обратно в репозиторий
+    permissions:
+      contents: write
+
     steps:
       - name: Забрать исходник
         uses: actions/checkout@v4
@@ -33,3 +37,15 @@ jobs:
           name: riftworks-mod
           path: build/libs/*.jar
           if-no-files-found: error
+
+      # Артефакты Actions отдаются через внешнее хранилище, откуда их достанет
+      # не всякий клиент. Копия в самом репозитории доступна по обычному API.
+      - name: Положить копию мода в dist/
+        run: |
+          mkdir -p dist
+          cp build/libs/*.jar dist/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f dist/
+          git diff --staged --quiet || git commit -m "Собранный мод [skip ci]"
+          git push
