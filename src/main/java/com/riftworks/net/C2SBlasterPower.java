@@ -48,7 +48,7 @@ public class C2SBlasterPower {
                                 String.format("%.1f", PulseBlasterItem.damageFor(power) / 2.0F))
                         .withStyle(ChatFormatting.GOLD), true);
 
-                player.level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.get(),
+                player.level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK,
                         SoundSource.PLAYERS, 0.4F, 0.8F + power * 0.12F);
                 break;
             }
